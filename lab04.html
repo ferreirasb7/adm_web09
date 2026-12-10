@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requisitos Funcionais e Não Funcionais</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:760px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:12px}.item{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem}.btns{display:flex;gap:6px}button{border:1px solid #cbd5e1;background:#f8fafc;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:700;font-size:.76rem}button.ok{background:#064e3b;color:#fff;border-color:#10b981}button.no{background:#7f1d1d;color:#fff;border-color:#ef4444}.fb{width:100%;font-size:.78rem;color:#475569;margin-top:4px;display:none}
+  </style>
+</head>
+<body>
+<h2>📝 Treine: Funcional (O que faz) × Não Funcional (Qualidade)</h2>
+<div id="lista"></div>
+<script>
+var itens=[
+  {t:"O aluno deve pesquisar livros pelo título e reservar um exemplar.",tipo:"F",exp:"Funcional: descreve uma ação direta dentro do app da biblioteca."},
+  {t:"As telas do aplicativo devem carregar em até 2 segundos no celular.",tipo:"NF",exp:"Não Funcional: define velocidade/desempenho de funcionamento."},
+  {t:"O cliente deve adicionar lanches ao carrinho de compras.",tipo:"F",exp:"Funcional: descreve uma tarefa que o usuário executa no app."},
+  {t:"O sistema deve proteger as senhas dos alunos com criptografia.",tipo:"NF",exp:"Não Funcional: trata da qualidade de segurança do sistema."},
+  {t:"As cores da tela devem ter bom contraste para facilitar a leitura.",tipo:"NF",exp:"Não Funcional: trata de usabilidade e acessibilidade."}
+];
+var html="";
+itens.forEach(function(it,i){
+  html+="<div class='item'><span style='flex:1;min-width:220px'><strong>"+(i+1)+".</strong> "+it.t+"</span><div class='btns'><button onclick='resp("+i+",\"F\",this)'>Funcional</button><button onclick='resp("+i+",\"NF\",this)'>Não Funcional</button></div><div class='fb' id='fb"+i+"'>"+it.exp+"</div></div>";
+});
+document.getElementById('lista').innerHTML=html;
+function resp(i,chute,btn){
+  var certo=itens[i].tipo===chute;
+  btn.parentElement.querySelectorAll('button').forEach(function(b){b.className='';});
+  btn.className=certo?'ok':'no';
+  var fb=document.getElementById('fb'+i);
+  fb.style.display='block';
+  fb.style.color=certo?'#047857':'#b91c1c';
+}
+</script>
+</body>
+</html>

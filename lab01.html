@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolução Web e Multicanal</title>
+  <style>
+body{font-family:Segoe UI,sans-serif;padding:20px;background:#f8fafc;color:#0f172a;max-width:760px;margin:0 auto}h2{font-size:1.1rem;color:#7c3aed;margin-bottom:12px}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}button{background:#e2e8f0;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer;font-size:.82rem;color:#334155}button.ativo{background:#7c3aed;color:#fff}.tela{background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:18px;min-height:190px;line-height:1.6;font-size:.88rem}.canais{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}.canal{background:#f5f3ff;border-left:4px solid #7c3aed;padding:10px;border-radius:6px;font-size:.8rem}
+  </style>
+</head>
+<body>
+<h2>🌐 Como a Web Evoluiu</h2>
+<div class="btns">
+  <button type="button" class="ativo" onclick="ver('estatico',this)">1. Início (Site Estático)</button>
+  <button type="button" onclick="ver('cms',this)">2. Chegada dos CMS</button>
+  <button type="button" onclick="ver('hoje',this)">3. Hoje (Celular + Multicanal)</button>
+</div>
+<div class="tela" id="tela"></div>
+<script>
+var dados={
+  estatico:"<strong>📄 Era dos Sites Estáticos</strong><p>Páginas simples, apenas com texto e imagens básicas. Não havia personalização nem interação em tempo real, e era preciso editar código manualmente para atualizar.</p>",
+  cms:"<strong>🗄️ Era dos CMS (ex: WordPress)</strong><p>Os CMS facilitaram e democratizaram a publicação. Qualquer pessoa passou a conseguir criar blogs, fóruns e sites sem precisar programar cada página do zero.</p>",
+  hoje:"<strong>📱 Era Atual: Responsivo + Multicanal</strong><p>O layout se adapta ao celular e o conteúdo é pensado para cada plataforma:</p><div class='canais'><div class='canal'><strong>▶️ YouTube</strong><br>Vídeo completo explicando o assunto passo a passo.</div><div class='canal'><strong>📸 Instagram</strong><br>Trecho curto (Reels) chamando atenção.</div><div class='canal'><strong>📧 E-mail</strong><br>Resumo com link para quem já se cadastrou.</div></div>"
+};
+function ver(k,el){document.querySelectorAll('button').forEach(function(b){b.classList.remove('ativo');});if(el)el.classList.add('ativo');document.getElementById('tela').innerHTML=dados[k];}
+ver('estatico',document.querySelector('button'));
+</script>
+</body>
+</html>
